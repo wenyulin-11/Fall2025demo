@@ -200,19 +200,40 @@ body, h1, h2, h3, p, button, span, li {
 }
 
 .home-hero img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  opacity: 0;
+  animation: wave-crossfade 20s ease-in-out infinite;
   transition: transform 0.4s ease;
 }
 
-.home-hero:hover img {
+.home-hero img.home-wave--second {
+  animation-delay: -10s;
+}
+
+.home-hero:hover .home-wave {
   transform: scale(1.02);
+}
+
+@keyframes wave-crossfade {
+  0%, 40% {
+    opacity: 1;
+  }
+  50%, 90% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
 }
 
 .home-copy {
   position: absolute;
+  z-index: 1;
   left: clamp(24px, 6vw, 88px);
   bottom: clamp(28px, 6vh, 72px);
   display: flex;
@@ -231,6 +252,21 @@ body, h1, h2, h3, p, button, span, li {
   font-size: 13px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-wave--first {
+    animation: none;
+    opacity: 1;
+  }
+
+  .home-wave--second {
+    display: none;
+  }
+
+  .home-hero:hover .home-wave {
+    transform: none;
+  }
 }
 
 #imageDescription {

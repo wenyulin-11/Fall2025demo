@@ -62,7 +62,7 @@ portfolioButtons.forEach(button => {
 
         currentGallery = button.dataset.gallery === 'laundry' ? laundryImages : [];
         currentGalleryIndex = 0;
-        mainImage.src = currentGallery.length ? currentGallery[0] : img.src;
+        mainImage.src = button.dataset.lightboxSrc || (currentGallery.length ? currentGallery[0] : img.src);
         galleryPrev.classList.toggle('is-visible', currentGallery.length > 1);
         galleryNext.classList.toggle('is-visible', currentGallery.length > 1);
         descriptionText.innerHTML = description; 
