@@ -34,6 +34,7 @@ navLinks.forEach(link => {
 const portfolioButtons = document.querySelectorAll('.portfolioLinks');
 const lightbox = document.getElementById('lightbox');
 const mainImage = document.getElementById('mainImage');
+const mainVideo = document.getElementById('mainVideo');
 const descriptionText = document.getElementById('imageDescription');
 const closeBtn = document.querySelector('.close');
 const galleryPrev = document.getElementById('galleryPrev');
@@ -47,33 +48,54 @@ const galleries = {
 };
 let currentGallery = [];
 let currentGalleryIndex = 0;
+let lastActiveTrigger = null;
 
 function showGalleryImage(index) {
     currentGalleryIndex = (index + currentGallery.length) % currentGallery.length;
     mainImage.src = currentGallery[currentGalleryIndex];
 }
 
-// close
-closeBtn.addEventListener('click', () => {
+function stopInlineVideo() {
+    mainVideo.pause();
+    mainVideo.removeAttribute('src');
+    mainVideo.load();
+    mainVideo.hidden = true;
+    mainImage.hidden = false;
+}
+
+function closeLightbox() {
     lightbox.style.display = 'none';
-});
+    document.body.classList.remove('lightbox-open');
+    stopInlineVideo();
+    if (lastActiveTrigger) lastActiveTrigger.focus();
+}
 
-// Lightbox close blank
+closeBtn.addEventListener('click', closeLightbox);
+
 lightbox.addEventListener('click', e => {
-    if(e.target === lightbox) lightbox.style.display = 'none';
+    if (e.target === lightbox) closeLightbox();
 });
-
-//  data-description br
 
 portfolioButtons.forEach(button => {
     button.addEventListener('click', () => {
         const img = button.querySelector('img');
         const description = button.dataset.description;
 
+        lastActiveTrigger = button;
         currentGallery = (galleries[button.dataset.gallery] || [])
             .map(image => new URL(image, document.baseURI).href);
         currentGalleryIndex = 0;
-        mainImage.src = button.dataset.lightboxSrc || (currentGallery.length ? currentGallery[0] : img.src);
+        stopInlineVideo();
+        if (button.dataset.lightboxVideoSrc) {
+            mainImage.hidden = true;
+            mainVideo.hidden = false;
+            mainVideo.autoplay = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            mainVideo.src = button.dataset.lightboxVideoSrc;
+            mainVideo.load();
+        } else {
+            mainImage.src = button.dataset.lightboxSrc || (currentGallery.length ? currentGallery[0] : img.src);
+            mainImage.alt = img.alt;
+        }
         galleryPrev.classList.toggle('is-visible', currentGallery.length > 1);
         galleryNext.classList.toggle('is-visible', currentGallery.length > 1);
         lightboxPlayLink.hidden = !button.dataset.youtubeUrl;
@@ -83,8 +105,10 @@ portfolioButtons.forEach(button => {
         } else {
             lightboxPlayLink.removeAttribute('href');
         }
-        descriptionText.innerHTML = description; 
+        descriptionText.innerHTML = description;
         lightbox.style.display = 'flex';
+        document.body.classList.add('lightbox-open');
+        closeBtn.focus();
     });
 });
 
@@ -94,4 +118,19 @@ galleryPrev.addEventListener('click', () => {
 
 galleryNext.addEventListener('click', () => {
     if (currentGallery.length > 1) showGalleryImage(currentGalleryIndex + 1);
+});
+
+document.addEventListener('keydown', event => {
+    if (lightbox.style.display !== 'flex') return;
+
+    if (event.key === 'Escape') {
+        event.preventDefault();
+        closeLightbox();
+    } else if (currentGallery.length > 1 && event.key === 'ArrowLeft') {
+        event.preventDefault();
+        showGalleryImage(currentGalleryIndex - 1);
+    } else if (currentGallery.length > 1 && event.key === 'ArrowRight') {
+        event.preventDefault();
+        showGalleryImage(currentGalleryIndex + 1);
+    }
 });
