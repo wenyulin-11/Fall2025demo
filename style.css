@@ -49,10 +49,10 @@ section {
 #portfolioList {
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-    gap: clamp(28px, 4vw, 56px) clamp(20px, 3vw, 40px);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, clamp(300px, 25vw, 360px)), 1fr));
+    gap: clamp(28px, 4vw, 56px) clamp(16px, 1.5vw, 28px);
     width: 100%;
-    max-width: 1200px;
+    max-width: 1800px;
     margin: 0 auto;
     padding: 0;
 }
@@ -71,7 +71,7 @@ section {
     flex-direction: column;
     align-items: center;
     width: 100%;
-    max-width: 300px;
+    max-width: 440px;
     padding: 0;
     color: inherit;
     text-align: center;
@@ -103,7 +103,7 @@ section {
     font-weight: 500;
     display: block;
     min-height: 2.7em;
-    font-size: clamp(14px, 1.2vw, 16px);
+    font-size: clamp(16px, 1.35vw, 20px);
     line-height: 1.35;
     text-align: center;
 }
@@ -113,7 +113,7 @@ section {
     min-height: 2.8em;
     margin-top: 4px;
     color: #707070;
-    font-size: 12px;
+    font-size: clamp(13px, 0.95vw, 15px);
     font-weight: 400;
     line-height: 1.45;
     letter-spacing: 0.02em;
