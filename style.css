@@ -79,7 +79,8 @@ section {
     margin-top: 8px;
     font-weight: 500;
     display: block;
-    height: 40px; 
+    height: auto;
+    min-height: 40px;
     line-height: 20px;
     text-align: center;
 }
@@ -104,6 +105,33 @@ section {
   max-height: 80%;
   border-radius: 10px;
   box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+.light-box.has-video #mainImage {
+  max-height: 65vh;
+}
+
+.lightbox-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 16px;
+  border-radius: 24px;
+  background: #fff;
+  color: #111;
+  font-size: 14px;
+  text-decoration: none;
+  z-index: 1001;
+}
+
+.lightbox-play[hidden] {
+  display: none;
+}
+
+.lightbox-play:hover {
+  background: #f05a28;
+  color: #fff;
 }
 
 .light-box .close {
