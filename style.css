@@ -117,6 +117,35 @@ section {
   cursor: pointer;
 }
 
+.gallery-arrow {
+  display: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.55);
+  font-size: 40px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.gallery-arrow.is-visible {
+  display: block;
+}
+
+#galleryPrev {
+  left: 20px;
+}
+
+#galleryNext {
+  right: 20px;
+}
+
 #thumbsContainer {
   margin-top: 20px;
   display: flex;
@@ -144,15 +173,81 @@ body, h1, h2, h3, p, button, span, li {
     font-family: 'Courier New', monospace !important;
     letter-spacing: 0.5px;
 }
+
+#homeScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: #f5f5f1;
+}
+
+#homeScreen[hidden],
+#siteContent[hidden] {
+  display: none;
+}
+
+.home-hero {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  border: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #f5f5f1;
+  text-align: left;
+  cursor: pointer;
+}
+
+.home-hero img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.home-hero:hover img {
+  transform: scale(1.02);
+}
+
+.home-copy {
+  position: absolute;
+  left: clamp(24px, 6vw, 88px);
+  bottom: clamp(28px, 6vh, 72px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #111;
+  text-align: left;
+}
+
+.home-title {
+  font-size: clamp(24px, 4vw, 48px);
+  font-weight: 400;
+}
+
+.home-prompt {
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 #imageDescription {
   color: #fff;              
   margin-top: 15px;
+  width: 70%;
   max-width: 70%;            
   font-size: 16px;
   line-height: 1.6;
-  text-align: center;
+  text-align: left;
   font-family: 'Courier New', monospace; 
   opacity: 0.9;
+}
+
+.lightbox-meta {
+  display: block;
+  text-align: center;
 }
 
 #heading img {

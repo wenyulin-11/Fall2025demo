@@ -1,18 +1,29 @@
-window.onload = function() {
-    const sections = document.querySelectorAll('section');
-    const navLinks = document.querySelectorAll('.navLinks');
+const sections = document.querySelectorAll('#siteContent section');
+const navLinks = document.querySelectorAll('.navLinks');
+const homeScreen = document.getElementById('homeScreen');
+const siteContent = document.getElementById('siteContent');
 
-    // site navigation
-    navLinks.forEach(link => {
-        link.addEventListener('click', () => {
-            const target = link.getAttribute('data-target');
-            sections.forEach(sec => sec.style.display = (sec.id === target) ? 'block' : 'none');
-        });
+function showSection(target) {
+    if (target === 'homeScreen') {
+        siteContent.hidden = true;
+        homeScreen.hidden = false;
+        return;
+    }
+
+    homeScreen.hidden = true;
+    siteContent.hidden = false;
+    sections.forEach(section => {
+        section.style.display = section.id === target ? 'block' : 'none';
     });
+}
 
-    // default section
-    document.getElementById('portfolioSection').style.display = 'block';
-};
+document.getElementById('enterPortfolio').addEventListener('click', () => {
+    showSection('portfolioSection');
+});
+
+navLinks.forEach(link => {
+    link.addEventListener('click', () => showSection(link.dataset.target));
+});
 
 // Lightbox elements
 const portfolioButtons = document.querySelectorAll('.portfolioLinks');
@@ -20,19 +31,17 @@ const lightbox = document.getElementById('lightbox');
 const mainImage = document.getElementById('mainImage');
 const descriptionText = document.getElementById('imageDescription');
 const closeBtn = document.querySelector('.close');
+const galleryPrev = document.getElementById('galleryPrev');
+const galleryNext = document.getElementById('galleryNext');
+const laundryImages = ['laundry1.JPG', 'laundry2.JPG', 'laundry3.JPG']
+    .map(image => new URL(image, document.baseURI).href);
+let currentGallery = [];
+let currentGalleryIndex = 0;
 
-// 点击作品打开 Lightbox
-portfolioButtons.forEach(button => {
-    button.addEventListener('click', () => {
-        const img = button.querySelector('img');
-        const description = button.dataset.description;
-
-        mainImage.src = img.src;                    // show
-        descriptionText.textContent = description || '';  // showtext
-        lightbox.style.display = 'flex';            // 显示 Lightbox
-
-    });
-});
+function showGalleryImage(index) {
+    currentGalleryIndex = (index + currentGallery.length) % currentGallery.length;
+    mainImage.src = currentGallery[currentGalleryIndex];
+}
 
 // close
 closeBtn.addEventListener('click', () => {
@@ -51,8 +60,20 @@ portfolioButtons.forEach(button => {
         const img = button.querySelector('img');
         const description = button.dataset.description;
 
-        mainImage.src = img.src;
+        currentGallery = button.dataset.gallery === 'laundry' ? laundryImages : [];
+        currentGalleryIndex = 0;
+        mainImage.src = currentGallery.length ? currentGallery[0] : img.src;
+        galleryPrev.classList.toggle('is-visible', currentGallery.length > 1);
+        galleryNext.classList.toggle('is-visible', currentGallery.length > 1);
         descriptionText.innerHTML = description; 
         lightbox.style.display = 'flex';
     });
+});
+
+galleryPrev.addEventListener('click', () => {
+    if (currentGallery.length > 1) showGalleryImage(currentGalleryIndex - 1);
+});
+
+galleryNext.addEventListener('click', () => {
+    if (currentGallery.length > 1) showGalleryImage(currentGalleryIndex + 1);
 });

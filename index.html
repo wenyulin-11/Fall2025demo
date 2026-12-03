@@ -7,6 +7,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
 </head>
 <body>
+  <div id="homeScreen">
+    <button id="enterPortfolio" class="home-hero" aria-label="Enter Wenyu Lin's portfolio">
+      <img src="light.jpg" alt="">
+      <span class="home-copy">
+        <span class="home-title">Wenyu Lin</span>
+        <span class="home-prompt">Enter portfolio</span>
+      </span>
+    </button>
+  </div>
+
+  <div id="siteContent" hidden>
   <div id="heading">
      <a href="https://www.instagram.com/wenyul1118?igsh=NTc4MTIwNjQ2YQ%3D%3D&utm_source=qr">
   <img src="https://github.com/wenyulin-11/Fall2025demo/blob/main/Image_20251026051911.jpg?raw=true" alt="icon" class="title-icon">
@@ -17,6 +28,7 @@
   </div>
 
   <div id="linkDiv">
+    <button class="navLinks" data-target="homeScreen">Home</button>
     <button class="navLinks" data-target="portfolioSection">Portfolio</button>
     <button class="navLinks" data-target="aboutSection">About</button>
     <button class="navLinks" data-target="contactSection">Contact</button>
@@ -26,7 +38,7 @@
     <ul id="portfolioList">
 <ul id="portfolioList">
   <li>
-    <button class="portfolioLinks"           data-description="Light — 2025 Medium: Photography, Digital Media<br>Through photography of natural landscapes and subsequent digital reinterpretation, this work abstractly explores the interplay between nature and the digital world. Inspired by Chinese ink painting. 
+    <button class="portfolioLinks"           data-description="<span class='lightbox-meta'>Light<br>2025<br>Photography, Digital Media</span><br>Through photography of natural landscapes and subsequent digital reinterpretation, this work abstractly explores the interplay between nature and the digital world. Inspired by Chinese ink painting.
 ">
       <img src="https://github.com/wenyulin-11/Fall2025demo/blob/main/light.jpg?raw=true" alt="Light">
       <span>Light</span>
@@ -35,7 +47,7 @@
   </li>
 
   <li><button class="portfolioLinks" data-gallery="drawings">
-        <button class="portfolioLinks"           data-description="Eye — 2023, Medium: Photography, Digital Media, Wire<br>
+        <button class="portfolioLinks"           data-description="<span class='lightbox-meta'>Eye<br>2023<br>Photography, Digital Media, Wire</span><br>
 Everyday materials serve as a symbol of the eye, suggesting its presence everywhere.
 Observation and gaze quietly thread through our lives, shaping how we see and are seen.
 ">
@@ -46,7 +58,7 @@ Observation and gaze quietly thread through our lives, shaping how we see and ar
   </button></li>
 
   <li><button class="portfolioLinks" data-gallery="older">
-            <button class="portfolioLinks"           data-description="What Do U See — 2023, Medium: Photography, Digital Media<br>
+            <button class="portfolioLinks"           data-description="<span class='lightbox-meta'>What Do U See<br>2023<br>Photography, Digital Media</span><br>
 Inspired by reflections on human relationships, this work evokes blurred, abstract emotions by digitally transforming photographs. Each member of the audience may project their own feelings onto the piece, creating a unique experience.
 ">
     <img src="https://github.com/wenyulin-11/Fall2025demo/blob/main/IMG_0614.jpg?raw=true" alt="Older Work">
@@ -56,7 +68,7 @@ Inspired by reflections on human relationships, this work evokes blurred, abstra
   </button></li>
 
   <li><button class="portfolioLinks" data-gallery="studies">
-                <button class="portfolioLinks"           data-description="Social Media Envy — 2024, Medium: Digital<br>
+                <button class="portfolioLinks"           data-description="<span class='lightbox-meta'>Social Media Envy<br>2024<br>Digital</span><br>
 Inspired by Envy by Josse de Corte, this work reinterprets a traditional artwork through digital collage. It reflects on the timeless theme of envy, connecting historical perspectives on the sin with the jealousy and comparison evoked by social media in contemporary society.
 ">
     <img src="https://github.com/wenyulin-11/Fall2025demo/blob/main/digitalwork.PNG?raw=true" alt="Tree">
@@ -66,7 +78,7 @@ Inspired by Envy by Josse de Corte, this work reinterprets a traditional artwork
   </button></li>
 
   <li><button class="portfolioLinks" data-gallery="sculptures">
-     <button class="portfolioLinks"           data-description="Orka-2025, Medium: 3D print<br> As a participant in Stephanie Dinkins: Data Trust (in collaboration with ICA San José), I contributed to the creation of the Okra.
+     <button class="portfolioLinks"           data-description="<span class='lightbox-meta'>Okra<br>2025<br>3D print</span><br> As a participant in Stephanie Dinkins: Data Trust (in collaboration with ICA San José), I contributed to the creation of the Okra.
 
 “I encapsulated Okra and California black oak trees grow in genetically modified soil enriched with the encoded DNA that houses shared stories into their own cellular makeup.”
 ">
@@ -75,56 +87,19 @@ Inspired by Envy by Josse de Corte, this work reinterprets a traditional artwork
             <span class="portfolioInfo">2025</span>
 
   </button></li>
-  <li><button class="portfolioLinks">
-    
-    <button class="portfolioLinks"           data-description="Laundry — 2024, Medium: Photography, Digital Media<br>
+  <li>
+    <button class="portfolioLinks" data-gallery="laundry" data-description="<span class='lightbox-meta'>Laundry<br>2024<br>Photography, Digital Media</span><br>
 Laundry is a collection of three images made through photography and digital art, exploring chance-based aleatoric art.
 When the washing machine is rolling, I don’t know what the next image will be, but it seems to follow a certain pattern, just like the experience of life.”
 ">
-    <img src="https://github.com/wenyulin-11/Fall2025demo/blob/main/laundry1.JPG?raw=true" alt="Work 6">
-    <span>Laundry
-</span>
-            <span class="portfolioInfo">2024</span>
-
-  </button></li>
-
-  <li><button class="portfolioLinks">
-    
-     <button class="portfolioLinks"           data-description="Laundry — 2024, Medium: Photography, Digital Media<br>
-Laundry is a collection of three images made through photography and digital art, exploring chance-based aleatoric art.
-When the washing machine is rolling, I don’t know what the next image will be, but it seems to follow a certain pattern, just like the experience of life.”
-">
-    
-    <img src="https://github.com/wenyulin-11/Fall2025demo/blob/main/laundry3.JPG?raw=true" alt="Work 7">
-    <span>Laundry
-</span>
-                <span class="portfolioInfo">2024</span>
-
-  </button></li>
+      <img src="https://github.com/wenyulin-11/Fall2025demo/blob/main/laundry1.JPG?raw=true" alt="Laundry">
+      <span>Laundry</span>
+      <span class="portfolioInfo">2024</span>
+    </button>
+  </li>
 
   <li><button class="portfolioLinks">
-     <button class="portfolioLinks"           data-description="Laundry — 2024, Medium: Photography, Digital Media<br>
-Laundry is a collection of three images made through photography and digital art, exploring chance-based aleatoric art.
-When the washing machine is rolling, I don’t know what the next image will be, but it seems to follow a certain pattern, just like the experience of life.”
-">
-    <img src="https://github.com/wenyulin-11/Fall2025demo/blob/main/laundry2.JPG?raw=true" alt="Work 8">
-    <span>Laundry
-</span>
-                <span class="portfolioInfo">2024</span>
-
-  </button></li>
-
-  <li><button class="portfolioLinks">
-     <button class="portfolioLinks"           data-description="Ground — 2024, Medium: Digital<br>
-Inspired by surrealism, this digital artwork draws from photographs of children affected by the Israel-Palestine conflict.
-It contrasts children’s running and playing with the harshness of the battleground, critiquing the impact of war while also expressing a vision of hope and a better future.”
-">
-    <img src="https://github.com/wenyulin-11/Fall2025demo/blob/main/Ground.png?raw=true" alt="Work 9">
-    <span>Ground!</span>
-                <span class="portfolioInfo">2024</span>
-  </button></li>
-  <li><button class="portfolioLinks">
-    <button class="portfolioLinks"           data-description="Sticker Project — 2024, Medium: Digital Media<br>
+    <button class="portfolioLinks"           data-description="<span class='lightbox-meta'>Sticker Project<br>2024<br>Digital Media</span><br>
 This project is a set of stickers made and edited in Adobe Illustrator.
 They can also be printed out, turning digital designs into something you can actually hold.”
 "> 
@@ -134,7 +109,7 @@ They can also be printed out, turning digital designs into something you can act
 
   </button></li>
    <li><button class="portfolioLinks">
-     <button class="portfolioLinks"           data-description="Max MSP 3D Project — 2025, Medium: 3D, Digital Art<br>
+     <button class="portfolioLinks"           data-description="<span class='lightbox-meta'>Max MSP 3D Project<br>2025<br>3D, Digital Art</span><br>
 This interactive 3D project combines visual and sound elements, featuring a monster repeatedly falling in a void-like space.
 The looping falls create a sense of emptiness, exploring the boundary between the digital world and reality.”
 "> 
@@ -161,11 +136,14 @@ The looping falls create a sense of emptiness, exploring the boundary between th
     <h2>Contact</h2>
     <p>Email: <strong>Wenyu.lin@sjsu.edu</strong></p>
   </section>
+  </div>
 
   <!-- Lightbox -->
   <div id="lightbox" class="light-box">
     <button class="close">&times;</button>
     <img id="mainImage">
+    <button id="galleryPrev" class="gallery-arrow" aria-label="Previous image">&lsaquo;</button>
+    <button id="galleryNext" class="gallery-arrow" aria-label="Next image">&rsaquo;</button>
       <p id="imageDescription"></p> 
     <div class="thumbs" id="thumbsContainer"></div>
   </div>
